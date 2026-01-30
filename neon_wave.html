@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Ribbon Wave Simulation</title>
+    <style>
+        body,
+        html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #050510;
+            /* Fallback */
+            background: linear-gradient(to bottom, #020205 0%, #0a0a1a 80%, #000000 100%);
+            overflow: hidden;
+        }
+
+        canvas {
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="canvas"></canvas>
+
+    <script>
+        /**
+         * NEON RIBBON WAVE SIMULATION
+         * ---------------------------
+         * Configuration Parameters
+         * Adjust these values to tune the look and feel.
+         */
+        const CONFIG = {
+            // [Speed & Timing]
+            timeScale: 0.8,         // Global animation speed multiplier
+            envelopeCycle: 8.0,     // Total duration of one quiet-loud-quiet loop (seconds)
+
+            // [Wave Shape]
+            peakCount: 12,          // Number of gaussian peaks "mountains"
+            noiseDetail: 100,       // Resolution of standard noise lines
+            ribbonLayers: 5,        // Number of overlapping semi-transparent layers in the ribbon
+
+            // [Dimensions/Amplitudes]
+            baseHeightPercent: 0.5, // Center Y position (0.5 = middle of screen)
+            maxAmplitude: 250,      // Max pixel height of peaks at full volume
+            minAmplitude: 40,       // Min pixel height at quietest moment
+
+            // [Visuals]
+            glowStrength: 20,       // Shadow blur amount
+            ribbonOpacity: 0.35,     // Alpha of main fills
+            reflectionScale: 0.7,   // Vertical squish of reflection
+            reflectionOpacity: 0.5, // Base opacity of reflection
+
+            // [Colors]
+            // We build the gradient dynamically in the code, but these are logical anchors
+            colors: ['#ff0055', '#cc00ff', '#00ccff', '#ffaa00'] // Pink -> Purple -> Cyan -> Orange
+        };
+
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d', { alpha: false }); // Optimize for no transparency on canvas itself
+
+        let width, height;
+        let peaks = []; // Stores the state of our "gaussian mountains"
+
+        // Initialize user preferences
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        // --- 1. SETUP ---
+
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+            initPeaks();
+        }
+
+        window.addEventListener('resize', resize);
+
+        class Peak {
+            constructor(i, total) {
+                this.index = i;
+                // Distribute evenly but with randomness
+                this.xBase = (i / total) * width;
+                this.xVar = (width / total) * 0.4;
+
+                // Random properties for this peak
+                this.phase = Math.random() * Math.PI * 2;
+                this.speed = (0.2 + Math.random() * 0.6) * (Math.random() < 0.5 ? 1 : -1);
+                this.widthBase = (width / total) * (1.5 + Math.random());
+            }
+
+            get(time) {
+                // Determine current position and shape
+                const offset = Math.sin(time * this.speed + this.phase) * this.xVar;
+                return {
+                    x: this.xBase + offset,
+                    w: this.widthBase + Math.sin(time * 0.5 + this.phase) * 20,
+                    // Each peak also pulses slightly in height independently
+                    hMod: 0.8 + Math.sin(time * 1.5 + this.phase * 2) * 0.2
+                };
+            }
+        }
+
+        function initPeaks() {
+            peaks = [];
+            for (let i = 0; i < CONFIG.peakCount; i++) {
+                peaks.push(new Peak(i, CONFIG.peakCount));
+            }
+        }
+
+        // --- 2. MATH HELPERS ---
+
+        // Gaussian function: A * exp(-(x-c)^2 / (2*w^2))
+        // We sum these to create the "mountain range" envelope
+        function getY(x, time, globalAmp) {
+            let ySum = 0;
+            const t = time * CONFIG.timeScale;
+
+            // Summation of gaussian peaks
+            // Optimized: Only calc noise for peaks close to x? 
+            // For 12 peaks, just iterating all is fast enough.
+            for (let p of peaks) {
+                const state = p.get(t);
+                const diff = x - state.x;
+                // Optimization: if far away, skip Math.exp
+                if (Math.abs(diff) > state.w * 2.5) continue;
+
+                const h = CONFIG.maxAmplitude * globalAmp * state.hMod;
+                ySum += h * Math.exp(-(diff * diff) / (2 * state.w * state.w));
+            }
+
+            return ySum;
+        }
+
+        // Simple pseudo-noise for the "sub-wave"
+        function getNoise(x, time) {
+            return Math.sin(x * 0.05 + time * 2) * 4 +
+                Math.sin(x * 0.02 - time) * 6 +
+                Math.sin(x * 0.1 + time * 5) * 2;
+        }
+
+        // Global Envelope Logic (0-8s loop)
+        // 0-2s: Low
+        // 3-5s: High
+        // 6-8s: Low
+        function getGlobalEnvelope(time) {
+            if (prefersReducedMotion) return 0.2;
+
+            const cycle = CONFIG.envelopeCycle;
+            const t = time % cycle;
+
+            // Smooth transitions using smoothstep or sine
+            // We want discrete phases: 
+            // 0 -> 2: Stay Low (~0.2)
+            // 2 -> 3: Rise
+            // 3 -> 5: High (~1.0)
+            // 5 -> 6: Fall
+            // 6 -> 8: Low
+
+            let val = 0.2; // Base level
+
+            if (t > 2 && t <= 3) {
+                // Rise
+                const n = (t - 2); // 0..1
+                val = 0.2 + (0.8 * (0.5 - 0.5 * Math.cos(n * Math.PI))); // Smooth curve
+            } else if (t > 3 && t <= 5) {
+                // High Hold
+                val = 1.0;
+            } else if (t > 5 && t <= 6) {
+                // Fall
+                const n = (t - 5); // 0..1
+                val = 1.0 - (0.8 * (0.5 - 0.5 * Math.cos(n * Math.PI)));
+            } else if (t > 6) {
+                // Low Hold
+                val = 0.2;
+            }
+
+            return val;
+        }
+
+        // --- 3. RENDERING ---
+
+        function draw() {
+            const rawTime = performance.now() / 1000;
+            const time = rawTime;
+
+            // 1. Background (Clear with slight trail? No, specifications imply clean redraw)
+            // Use dark gradient fill to ensure "additive" look works against dark
+            const bgGrad = ctx.createLinearGradient(0, 0, 0, height);
+            bgGrad.addColorStop(0, '#000000');
+            bgGrad.addColorStop(1, '#0b0b1e');
+            ctx.fillStyle = bgGrad;
+            ctx.fillRect(0, 0, width, height);
+
+            // 2. Calculate Env & State
+            const envelope = getGlobalEnvelope(time);
+            const centerY = height * CONFIG.baseHeightPercent;
+
+            // 3. Setup Gradient (Pink/Purple/Cyan/Orange)
+            const mainGrad = ctx.createLinearGradient(0, 0, width, 0);
+            mainGrad.addColorStop(0.1, CONFIG.colors[0]);
+            mainGrad.addColorStop(0.4, CONFIG.colors[1]);
+            mainGrad.addColorStop(0.6, CONFIG.colors[2]);
+            mainGrad.addColorStop(0.9, CONFIG.colors[3]);
+
+            // --- LAYER 1: REFLECTION (Bottom) ---
+            // We draw this first so it's behind.
+            ctx.save();
+            ctx.translate(0, centerY);
+            ctx.scale(1, -CONFIG.reflectionScale); // Flip Y and squish
+            ctx.translate(0, -centerY); // Move back
+
+            // Reflection is just the main ribbon but blurred and masked
+            // Simulating mask by drawing with gradient alpha or drawing overlay
+
+            // Draw Ribbon Geometry
+            drawRibbon(time, envelope, centerY, mainGrad, true);
+
+            ctx.restore();
+
+            // Reflection Fade (Overlay gradient)
+            // "Fade out as it goes down" -> In flipped space that was "Up", but in screen space it's "Down"
+            // We draw a black gradient from centerY down to bottom
+            const fadeGrad = ctx.createLinearGradient(0, centerY, 0, height);
+            fadeGrad.addColorStop(0, 'rgba(0,0,0, 0.2)');
+            fadeGrad.addColorStop(0.4, 'rgba(0,0,0, 0.7)');
+            fadeGrad.addColorStop(1, '#0b0b1e'); // Match bg
+            ctx.fillStyle = fadeGrad;
+            ctx.fillRect(0, centerY, width, height - centerY);
+
+
+            // --- LAYER 2: SUB-WAVE (Noise Line) ---
+            ctx.save();
+            ctx.globalCompositeOperation = 'screen';
+            ctx.beginPath();
+            ctx.strokeStyle = 'rgba(0, 255, 255, 0.3)';
+            ctx.lineWidth = 1;
+            for (let x = 0; x <= width; x += 5) {
+                const n = getNoise(x, time) * (envelope * 0.5 + 0.5); // Reacts slightly to env
+                const y = centerY + n + 10; // Slightly offset down
+                if (x === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+            ctx.restore();
+
+
+            // --- LAYER 3: MAIN RIBBON ---
+            // Glow settings
+            ctx.shadowBlur = CONFIG.glowStrength;
+            ctx.shadowColor = CONFIG.colors[1]; // Purpleish glow
+
+            drawRibbon(time, envelope, centerY, mainGrad, false);
+
+            // Reset glow
+            ctx.shadowBlur = 0;
+
+            requestAnimationFrame(draw);
+        }
+
+        function drawRibbon(time, envelope, centerY, color, isReflection) {
+            // To create the "Ribbon" look (translucent fill with layers),
+            // We draw the complex curve filled, but maybe multiple times with slight offsets?
+            // User spec: "Main ribbon (translucent)... internal semi-transparent"
+
+            // Note: drawing pixel-by-pixel for "Gaussian" sum.
+            // Resolution: 2px is fine.
+            const step = 4;
+
+            ctx.save();
+            // Blending mode
+            ctx.globalCompositeOperation = isReflection ? 'source-over' : 'screen';
+            ctx.globalAlpha = isReflection ? CONFIG.reflectionOpacity : CONFIG.ribbonOpacity;
+
+            if (isReflection) {
+                ctx.filter = 'blur(4px)'; // Blur the reflection
+            }
+
+            // Draw mulitple layers for volumetric look
+            // We shift the "time" slightly for each layer to make them wobble relative to each other
+            for (let l = 0; l < CONFIG.ribbonLayers; l++) {
+                const layerOffset = l * 0.15;
+                const layerTime = time - layerOffset;
+
+                ctx.fillStyle = color;
+                ctx.beginPath();
+
+                // Start bottom-left
+                ctx.moveTo(0, centerY);
+
+                // Top Edge
+                for (let x = 0; x <= width; x += step) {
+                    const yVal = getY(x, layerTime, envelope);
+                    // Add slight high-freq noise for "texture"
+                    const texture = Math.sin(x * 0.1 + layerTime * 10) * 2;
+                    ctx.lineTo(x, centerY - yVal - texture);
+                }
+
+                // Close shape (bottom-right -> bottom-left)
+                ctx.lineTo(width, centerY);
+                ctx.closePath();
+                ctx.fill();
+
+                // Add a Stroke to the top edge for definition ("Gaussian peaks ... sharp")
+                // Only on the top layer or all?
+                if (l === 0) {
+                    ctx.strokeStyle = "rgba(255,255,255,0.4)";
+                    ctx.lineWidth = 1;
+                    ctx.stroke();
+                }
+            }
+
+            ctx.restore();
+        }
+
+        // Boot
+        resize();
+        requestAnimationFrame(draw);
+
+    </script>
+</body>
+
+</html>

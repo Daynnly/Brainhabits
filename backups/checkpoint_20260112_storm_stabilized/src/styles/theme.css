@@ -1,0 +1,114 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;600&display=swap');
+
+:root {
+  /* Globular Cluster Palette - Mind/Body/Goal */
+
+  /* Backgrounds */
+  --color-bg-deep: #000000;
+  /* Void */
+  --color-bg-surface: #050505;
+  /* Event Horizon */
+
+  /* UI Panels */
+  --glass-surface: rgba(255, 255, 255, 0.05);
+  --glass-border: 1px solid rgba(255, 255, 255, 0.1);
+  --glass-highlight: inset 0 1px 0 0 rgba(255, 255, 255, 0.2);
+  --glass-shadow: 0 4px 40px rgba(0, 0, 0, 0.9);
+  --glass-backdrop: blur(12px);
+
+  /* Star Colors (Category Mappings) */
+  --color-star-mind: #00f0ff;
+  /* Deep Blue & Cyan (Mental) */
+  --color-star-body: #f59e0b;
+  /* Warm Orange & Amber (Physical) */
+  --color-star-goal: #ffffff;
+  /* Brilliant White (Goal) */
+
+  /* Default/Fallback */
+  --color-neural-idle: #334155;
+  --color-neural-active: #ffffff;
+  --color-synapse-flow: #ffffff;
+
+  /* Highlights */
+  --color-glow-primary: #00f0ff;
+  --color-glow-secondary: #f59e0b;
+
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #94a3b8;
+
+  /* Typography */
+  --font-family-main: 'Outfit', sans-serif;
+  --tracking-tight: -0.02em;
+  --tracking-wide: 0.1em;
+
+  /* Spacing & Layout */
+  --spacing-unit: 8px;
+  --border-radius-lg: 24px;
+  --border-radius-pill: 999px;
+
+  /* Animation */
+  --ease-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+body {
+  background-color: var(--color-bg-deep);
+  color: var(--color-text-primary);
+  font-family: var(--font-family-main);
+  margin: 0;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  /* Critical for premium text */
+}
+
+/* Film Grain Texture - Subtle Noise */
+body::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.03;
+  z-index: 9999;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Cosmic Gradient Overlay */
+@keyframes ambient-breathe {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+
+  50% {
+    transform: scale(1.1);
+    opacity: 0.4;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+}
+
+/* Cosmic Gradient Overlay - Pitch Black Universe */
+body::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200vw;
+  height: 200vh;
+  /* Pure Black Void with minimal ambient depth */
+  background: radial-gradient(circle at 50% 50%, #010103 0%, #000000 60%);
+  pointer-events: none;
+  z-index: -1;
+  animation: ambient-breathe 20s infinite ease-in-out;
+}
+
+/* Overwrite common UI elements for organic feel */
+button {
+  border-radius: 999px !important;
+  /* Fully rounded */
+}

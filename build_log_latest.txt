@@ -1,0 +1,469 @@
+STDOUT:
+[36mvite v5.4.21 [32mbuilding for production...[36m[39m
+transforming...
+[32m✓[39m 30 modules transformed.
+
+
+STDERR:
+2025-12-31T06:01:50.560Z vite:config bundled config file loaded in 378.15ms
+2025-12-31T06:01:50.685Z vite:config using resolved config: {
+  plugins: [
+    'vite:build-metadata',
+    'vite:watch-package-data',
+    'vite:pre-alias',
+    'alias',
+    'vite:react-babel',
+    'vite:react-refresh',
+    'vite-plugin-pwa',
+    'vite:modulepreload-polyfill',
+    'vite:resolve',
+    'vite:html-inline-proxy',
+    'vite:css',
+    'vite:esbuild',
+    'vite:json',
+    'vite:wasm-helper',
+    'vite:worker',
+    'vite:asset',
+    'vite:wasm-fallback',
+    'vite:define',
+    'vite:css-post',
+    'vite:build-html',
+    'vite:worker-import-meta-url',
+    'vite:asset-import-meta-url',
+    'vite:force-systemjs-wrap-complete',
+    'commonjs',
+    'vite:data-uri',
+    'vite:dynamic-import-vars',
+    'vite:import-glob',
+    'vite-plugin-pwa:info',
+    'vite-plugin-pwa:build',
+    'vite-plugin-pwa:pwa-assets',
+    'vite:build-import-analysis',
+    'vite:esbuild-transpile',
+    'vite:terser',
+    'vite:reporter',
+    'vite:load-fallback'
+  ],
+  build: {
+    target: [ 'es2020', 'edge88', 'firefox78', 'chrome87', 'safari14' ],
+    cssTarget: [ 'es2020', 'edge88', 'firefox78', 'chrome87', 'safari14' ],
+    outDir: 'dist',
+    assetsDir: 'assets',
+    assetsInlineLimit: 4096,
+    cssCodeSplit: true,
+    sourcemap: false,
+    rollupOptions: { onwarn: [Function: onwarn] },
+    minify: 'esbuild',
+    terserOptions: {},
+    write: true,
+    emptyOutDir: null,
+    copyPublicDir: true,
+    manifest: false,
+    lib: false,
+    ssr: false,
+    ssrManifest: false,
+    ssrEmitAssets: false,
+    reportCompressedSize: true,
+    chunkSizeWarningLimit: 500,
+    watch: null,
+    commonjsOptions: { include: [Array], extensions: [Array] },
+    dynamicImportVarsOptions: { warnOnError: true, exclude: [Array] },
+    modulePreload: { polyfill: true },
+    cssMinify: true
+  },
+  esbuild: { jsxDev: false, jsx: 'automatic', jsxImportSource: undefined },
+  optimizeDeps: {
+    holdUntilCrawlEnd: true,
+    esbuildOptions: { preserveSymlinks: false, jsx: 'automatic' },
+    include: [
+      'react',
+      'react-dom',
+      'react/jsx-dev-runtime',
+      'react/jsx-runtime'
+    ]
+  },
+  resolve: {
+    mainFields: [ 'browser', 'module', 'jsnext:main', 'jsnext' ],
+    conditions: [],
+    extensions: [
+      '.mjs',  '.js',
+      '.mts',  '.ts',
+      '.jsx',  '.tsx',
+      '.json'
+    ],
+    dedupe: [ 'react', 'react-dom' ],
+    preserveSymlinks: false,
+    alias: [ [Object], [Object] ]
+  },
+  ssr: {
+    target: 'node',
+    noExternal: [ 'workbox-window' ],
+    optimizeDeps: { noDiscovery: true, esbuildOptions: [Object] }
+  },
+  configFile: 'C:/Users/promi/.gemini/antigravity/scratch/neural-habit-tracker/vite.config.js',
+  configFileDependencies: [
+    'C:/Users/promi/.gemini/antigravity/scratch/neural-habit-tracker/vite.config.js'
+  ],
+  inlineConfig: {
+    root: undefined,
+    base: undefined,
+    mode: undefined,
+    configFile: undefined,
+    logLevel: undefined,
+    clearScreen: undefined,
+    build: {}
+  },
+  root: 'C:/Users/promi/.gemini/antigravity/scratch/neural-habit-tracker',
+  base: '/',
+  decodedBase: '/',
+  rawBase: '/',
+  publicDir: 'C:/Users/promi/.gemini/antigravity/scratch/neural-habit-tracker/public',
+  cacheDir: 'C:/Users/promi/.gemini/antigravity/scratch/neural-habit-tracker/node_modules/.vite',
+  command: 'build',
+  mode: 'production',
+  isWorker: false,
+  mainConfig: null,
+  bundleChain: [],
+  isProduction: true,
+  css: { lightningcss: undefined },
+  server: {
+    preTransformRequests: true,
+    sourcemapIgnoreList: [Function: isInNodeModules$1],
+    middlewareMode: false,
+    fs: {
+      strict: true,
+      allow: [Array],
+      deny: [Array],
+      cachedChecks: undefined
+    }
+  },
+  preview: {
+    port: undefined,
+    strictPort: undefined,
+    host: undefined,
+    allowedHosts: undefined,
+    https: undefined,
+    open: undefined,
+    proxy: undefined,
+    cors: undefined,
+    headers: undefined
+  },
+  envDir: 'C:/Users/promi/.gemini/antigravity/scratch/neural-habit-tracker',
+  env: { BASE_URL: '/', MODE: 'production', DEV: false, PROD: true },
+  assetsInclude: [Function: assetsInclude],
+  logger: {
+    hasWarned: false,
+    info: [Function: info],
+    warn: [Function: warn],
+    warnOnce: [Function: warnOnce],
+    error: [Function: error],
+    clearScreen: [Function: clearScreen],
+    hasErrorLogged: [Function: hasErrorLogged]
+  },
+  packageCache: Map(1) {
+    'fnpd_C:/Users/promi/.gemini/antigravity/scratch/neural-habit-tracker' => {
+      dir: 'C:/Users/promi/.gemini/antigravity/scratch/neural-habit-tracker',
+      data: [Object],
+      hasSideEffects: [Function: hasSideEffects],
+      webResolvedImports: {},
+      nodeResolvedImports: {},
+      setResolvedCache: [Function: setResolvedCache],
+      getResolvedCache: [Function: getResolvedCache]
+    },
+    set: [Function (anonymous)]
+  },
+  createResolver: [Function: createResolver],
+  worker: { format: 'iife', plugins: '() => plugins', rollupOptions: {} },
+  appType: 'spa',
+  experimental: { importGlobRestoreExtension: false, hmrPartialAccept: false },
+  webSocketToken: 'ty21dy9gdbB8',
+  additionalAllowedHosts: [],
+  getSortedPlugins: [Function: getSortedPlugins],
+  getSortedPluginHooks: [Function: getSortedPluginHooks]
+}
+[1m[33m[plugin:vite:esbuild][39m[22m [33m[plugin vite:esbuild] src/components/Pages/Dashboard.jsx: [33mDuplicate key "cursor" in object literal[33m
+115|                              color: 'var(--color-text-secondary)',
+116|                              cursor: 'pointer',
+117|                              cursor: 'pointer',
+   |                              ^
+118|                              padding: '12px',
+119|                              minHeight: '48px',
+[39m
+2025-12-31T06:01:51.533Z vite:esbuild esbuild error with options used:  {
+  sourcemap: true,
+  sourcefile: 'C:/Users/promi/.gemini/antigravity/scratch/neural-habit-tracker/src/components/NeuralNetwork/NetworkCanvas.jsx',
+  target: 'esnext',
+  charset: 'utf8',
+  jsxDev: false,
+  jsx: 'automatic',
+  jsxImportSource: undefined,
+  minify: false,
+  minifyIdentifiers: false,
+  minifySyntax: false,
+  minifyWhitespace: false,
+  treeShaking: false,
+  keepNames: false,
+  supported: { 'dynamic-import': true, 'import-meta': true },
+  loader: 'jsx',
+  tsconfigRaw: {
+    compilerOptions: { useDefineForClassFields: false, jsx: undefined }
+  }
+}
+[31mx[39m Build failed in 762ms
+[31merror during build:
+[31m[vite-plugin-pwa:build] [plugin vite-plugin-pwa:build] src/components/NeuralNetwork/NetworkCanvas.jsx (179:9): There was an error during the build:
+  Transform failed with 1 error:
+C:/Users/promi/.gemini/antigravity/scratch/neural-habit-tracker/src/components/NeuralNetwork/NetworkCanvas.jsx:179:9: ERROR: Unexpected ","
+Additionally, handling the error in the 'buildEnd' hook caused the following error:
+  Transform failed with 1 error:
+C:/Users/promi/.gemini/antigravity/scratch/neural-habit-tracker/src/components/NeuralNetwork/NetworkCanvas.jsx:179:9: ERROR: Unexpected ","[31m
+file: [36mC:/Users/promi/.gemini/antigravity/scratch/neural-habit-tracker/src/components/NeuralNetwork/NetworkCanvas.jsx:179:9[31m
+[33m
+[33mUnexpected ","[33m
+177|              prevHabitsRef.current = habits;
+178|  
+179|          }, [habits, totalXP, currentStage]); // Re-run when habits change
+   |           ^
+180|  
+181|      // Sync particles helper
+[31m
+    at getRollupError (file:///C:/Users/promi/.gemini/antigravity/scratch/neural-habit-tracker/node_modules/rollup/dist/es/shared/parseAst.js:401:41)
+    at file:///C:/Users/promi/.gemini/antigravity/scratch/neural-habit-tracker/node_modules/rollup/dist/es/shared/node-entry.js:23418:39
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async catchUnfinishedHookActions (file:///C:/Users/promi/.gemini/antigravity/scratch/neural-habit-tracker/node_modules/rollup/dist/es/shared/node-entry.js:22876:16)
+    at async rollupInternal (file:///C:/Users/promi/.gemini/antigravity/scratch/neural-habit-tracker/node_modules/rollup/dist/es/shared/node-entry.js:23401:5)
+    at async build (file:///C:/Users/promi/.gemini/antigravity/scratch/neural-habit-tracker/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:65709:14)
+    at async CAC.<anonymous> (file:///C:/Users/promi/.gemini/antigravity/scratch/neural-habit-tracker/node_modules/vite/dist/node/cli.js:829:5)[39m
+
+
+ERROR:
+Command failed: npx vite build --debug
+2025-12-31T06:01:50.560Z vite:config bundled config file loaded in 378.15ms
+2025-12-31T06:01:50.685Z vite:config using resolved config: {
+  plugins: [
+    'vite:build-metadata',
+    'vite:watch-package-data',
+    'vite:pre-alias',
+    'alias',
+    'vite:react-babel',
+    'vite:react-refresh',
+    'vite-plugin-pwa',
+    'vite:modulepreload-polyfill',
+    'vite:resolve',
+    'vite:html-inline-proxy',
+    'vite:css',
+    'vite:esbuild',
+    'vite:json',
+    'vite:wasm-helper',
+    'vite:worker',
+    'vite:asset',
+    'vite:wasm-fallback',
+    'vite:define',
+    'vite:css-post',
+    'vite:build-html',
+    'vite:worker-import-meta-url',
+    'vite:asset-import-meta-url',
+    'vite:force-systemjs-wrap-complete',
+    'commonjs',
+    'vite:data-uri',
+    'vite:dynamic-import-vars',
+    'vite:import-glob',
+    'vite-plugin-pwa:info',
+    'vite-plugin-pwa:build',
+    'vite-plugin-pwa:pwa-assets',
+    'vite:build-import-analysis',
+    'vite:esbuild-transpile',
+    'vite:terser',
+    'vite:reporter',
+    'vite:load-fallback'
+  ],
+  build: {
+    target: [ 'es2020', 'edge88', 'firefox78', 'chrome87', 'safari14' ],
+    cssTarget: [ 'es2020', 'edge88', 'firefox78', 'chrome87', 'safari14' ],
+    outDir: 'dist',
+    assetsDir: 'assets',
+    assetsInlineLimit: 4096,
+    cssCodeSplit: true,
+    sourcemap: false,
+    rollupOptions: { onwarn: [Function: onwarn] },
+    minify: 'esbuild',
+    terserOptions: {},
+    write: true,
+    emptyOutDir: null,
+    copyPublicDir: true,
+    manifest: false,
+    lib: false,
+    ssr: false,
+    ssrManifest: false,
+    ssrEmitAssets: false,
+    reportCompressedSize: true,
+    chunkSizeWarningLimit: 500,
+    watch: null,
+    commonjsOptions: { include: [Array], extensions: [Array] },
+    dynamicImportVarsOptions: { warnOnError: true, exclude: [Array] },
+    modulePreload: { polyfill: true },
+    cssMinify: true
+  },
+  esbuild: { jsxDev: false, jsx: 'automatic', jsxImportSource: undefined },
+  optimizeDeps: {
+    holdUntilCrawlEnd: true,
+    esbuildOptions: { preserveSymlinks: false, jsx: 'automatic' },
+    include: [
+      'react',
+      'react-dom',
+      'react/jsx-dev-runtime',
+      'react/jsx-runtime'
+    ]
+  },
+  resolve: {
+    mainFields: [ 'browser', 'module', 'jsnext:main', 'jsnext' ],
+    conditions: [],
+    extensions: [
+      '.mjs',  '.js',
+      '.mts',  '.ts',
+      '.jsx',  '.tsx',
+      '.json'
+    ],
+    dedupe: [ 'react', 'react-dom' ],
+    preserveSymlinks: false,
+    alias: [ [Object], [Object] ]
+  },
+  ssr: {
+    target: 'node',
+    noExternal: [ 'workbox-window' ],
+    optimizeDeps: { noDiscovery: true, esbuildOptions: [Object] }
+  },
+  configFile: 'C:/Users/promi/.gemini/antigravity/scratch/neural-habit-tracker/vite.config.js',
+  configFileDependencies: [
+    'C:/Users/promi/.gemini/antigravity/scratch/neural-habit-tracker/vite.config.js'
+  ],
+  inlineConfig: {
+    root: undefined,
+    base: undefined,
+    mode: undefined,
+    configFile: undefined,
+    logLevel: undefined,
+    clearScreen: undefined,
+    build: {}
+  },
+  root: 'C:/Users/promi/.gemini/antigravity/scratch/neural-habit-tracker',
+  base: '/',
+  decodedBase: '/',
+  rawBase: '/',
+  publicDir: 'C:/Users/promi/.gemini/antigravity/scratch/neural-habit-tracker/public',
+  cacheDir: 'C:/Users/promi/.gemini/antigravity/scratch/neural-habit-tracker/node_modules/.vite',
+  command: 'build',
+  mode: 'production',
+  isWorker: false,
+  mainConfig: null,
+  bundleChain: [],
+  isProduction: true,
+  css: { lightningcss: undefined },
+  server: {
+    preTransformRequests: true,
+    sourcemapIgnoreList: [Function: isInNodeModules$1],
+    middlewareMode: false,
+    fs: {
+      strict: true,
+      allow: [Array],
+      deny: [Array],
+      cachedChecks: undefined
+    }
+  },
+  preview: {
+    port: undefined,
+    strictPort: undefined,
+    host: undefined,
+    allowedHosts: undefined,
+    https: undefined,
+    open: undefined,
+    proxy: undefined,
+    cors: undefined,
+    headers: undefined
+  },
+  envDir: 'C:/Users/promi/.gemini/antigravity/scratch/neural-habit-tracker',
+  env: { BASE_URL: '/', MODE: 'production', DEV: false, PROD: true },
+  assetsInclude: [Function: assetsInclude],
+  logger: {
+    hasWarned: false,
+    info: [Function: info],
+    warn: [Function: warn],
+    warnOnce: [Function: warnOnce],
+    error: [Function: error],
+    clearScreen: [Function: clearScreen],
+    hasErrorLogged: [Function: hasErrorLogged]
+  },
+  packageCache: Map(1) {
+    'fnpd_C:/Users/promi/.gemini/antigravity/scratch/neural-habit-tracker' => {
+      dir: 'C:/Users/promi/.gemini/antigravity/scratch/neural-habit-tracker',
+      data: [Object],
+      hasSideEffects: [Function: hasSideEffects],
+      webResolvedImports: {},
+      nodeResolvedImports: {},
+      setResolvedCache: [Function: setResolvedCache],
+      getResolvedCache: [Function: getResolvedCache]
+    },
+    set: [Function (anonymous)]
+  },
+  createResolver: [Function: createResolver],
+  worker: { format: 'iife', plugins: '() => plugins', rollupOptions: {} },
+  appType: 'spa',
+  experimental: { importGlobRestoreExtension: false, hmrPartialAccept: false },
+  webSocketToken: 'ty21dy9gdbB8',
+  additionalAllowedHosts: [],
+  getSortedPlugins: [Function: getSortedPlugins],
+  getSortedPluginHooks: [Function: getSortedPluginHooks]
+}
+[1m[33m[plugin:vite:esbuild][39m[22m [33m[plugin vite:esbuild] src/components/Pages/Dashboard.jsx: [33mDuplicate key "cursor" in object literal[33m
+115|                              color: 'var(--color-text-secondary)',
+116|                              cursor: 'pointer',
+117|                              cursor: 'pointer',
+   |                              ^
+118|                              padding: '12px',
+119|                              minHeight: '48px',
+[39m
+2025-12-31T06:01:51.533Z vite:esbuild esbuild error with options used:  {
+  sourcemap: true,
+  sourcefile: 'C:/Users/promi/.gemini/antigravity/scratch/neural-habit-tracker/src/components/NeuralNetwork/NetworkCanvas.jsx',
+  target: 'esnext',
+  charset: 'utf8',
+  jsxDev: false,
+  jsx: 'automatic',
+  jsxImportSource: undefined,
+  minify: false,
+  minifyIdentifiers: false,
+  minifySyntax: false,
+  minifyWhitespace: false,
+  treeShaking: false,
+  keepNames: false,
+  supported: { 'dynamic-import': true, 'import-meta': true },
+  loader: 'jsx',
+  tsconfigRaw: {
+    compilerOptions: { useDefineForClassFields: false, jsx: undefined }
+  }
+}
+[31mx[39m Build failed in 762ms
+[31merror during build:
+[31m[vite-plugin-pwa:build] [plugin vite-plugin-pwa:build] src/components/NeuralNetwork/NetworkCanvas.jsx (179:9): There was an error during the build:
+  Transform failed with 1 error:
+C:/Users/promi/.gemini/antigravity/scratch/neural-habit-tracker/src/components/NeuralNetwork/NetworkCanvas.jsx:179:9: ERROR: Unexpected ","
+Additionally, handling the error in the 'buildEnd' hook caused the following error:
+  Transform failed with 1 error:
+C:/Users/promi/.gemini/antigravity/scratch/neural-habit-tracker/src/components/NeuralNetwork/NetworkCanvas.jsx:179:9: ERROR: Unexpected ","[31m
+file: [36mC:/Users/promi/.gemini/antigravity/scratch/neural-habit-tracker/src/components/NeuralNetwork/NetworkCanvas.jsx:179:9[31m
+[33m
+[33mUnexpected ","[33m
+177|              prevHabitsRef.current = habits;
+178|  
+179|          }, [habits, totalXP, currentStage]); // Re-run when habits change
+   |           ^
+180|  
+181|      // Sync particles helper
+[31m
+    at getRollupError (file:///C:/Users/promi/.gemini/antigravity/scratch/neural-habit-tracker/node_modules/rollup/dist/es/shared/parseAst.js:401:41)
+    at file:///C:/Users/promi/.gemini/antigravity/scratch/neural-habit-tracker/node_modules/rollup/dist/es/shared/node-entry.js:23418:39
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async catchUnfinishedHookActions (file:///C:/Users/promi/.gemini/antigravity/scratch/neural-habit-tracker/node_modules/rollup/dist/es/shared/node-entry.js:22876:16)
+    at async rollupInternal (file:///C:/Users/promi/.gemini/antigravity/scratch/neural-habit-tracker/node_modules/rollup/dist/es/shared/node-entry.js:23401:5)
+    at async build (file:///C:/Users/promi/.gemini/antigravity/scratch/neural-habit-tracker/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:65709:14)
+    at async CAC.<anonymous> (file:///C:/Users/promi/.gemini/antigravity/scratch/neural-habit-tracker/node_modules/vite/dist/node/cli.js:829:5)[39m

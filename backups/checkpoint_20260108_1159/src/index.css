@@ -1,0 +1,57 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  position: relative;
+}
+
+.app-header {
+  padding: 2rem;
+  text-align: center;
+  z-index: 10;
+}
+
+.app-header h1 {
+  font-weight: 200;
+  letter-spacing: 0.2rem;
+  font-size: 2rem;
+  text-shadow: 0 0 20px rgba(196, 181, 253, 0.3);
+  margin: 0;
+}
+
+.main-content {
+  flex: 1;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.canvas-placeholder {
+  color: var(--color-neural-idle);
+  font-weight: 200;
+  animation: pulse 3s infinite ease-in-out;
+}
+
+@keyframes pulse {
+
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}

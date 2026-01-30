@@ -1,0 +1,128 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  position: relative;
+}
+
+.app-header {
+  padding: 2rem;
+  text-align: center;
+  z-index: 10;
+}
+
+.app-header h1 {
+  font-weight: 200;
+  letter-spacing: 0.2rem;
+  font-size: 2rem;
+  text-shadow: 0 0 20px rgba(196, 181, 253, 0.3);
+  margin: 0;
+}
+
+.main-content {
+  flex: 1;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.canvas-placeholder {
+  color: var(--color-neural-idle);
+  font-weight: 200;
+  animation: pulse 3s infinite ease-in-out;
+}
+
+@keyframes pulse {
+
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Dashboard Utilities */
+.glass-panel {
+  background: var(--glass-surface);
+  border: var(--glass-border);
+  box-shadow: var(--glass-shadow), var(--glass-highlight);
+  backdrop-filter: var(--glass-backdrop);
+  border-radius: var(--border-radius-pill);
+}
+
+.fab-container {
+  position: absolute;
+  bottom: 50px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+}
+
+.fab-button {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, var(--color-glow-secondary), #d97706);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 0 30px rgba(245, 158, 11, 0.3), inset 0 0 20px rgba(255, 255, 255, 0.5);
+  color: white;
+  font-size: 2.5rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s var(--ease-spring);
+  position: relative;
+  overflow: hidden;
+}
+
+.fab-button::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.8) 0%, transparent 60%);
+  opacity: 0;
+  transform: scale(0.5);
+  transition: opacity 0.3s, transform 0.3s;
+}
+
+.fab-button:hover::after {
+  opacity: 0.2;
+  transform: scale(1);
+}
+
+.fab-button:hover {
+  transform: scale(1.1) rotate(90deg);
+  box-shadow: 0 0 50px rgba(245, 158, 11, 0.6);
+}
+
+.orbital-dock {
+  position: absolute;
+  bottom: 160px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 16px;
+  z-index: 100;
+  pointer-events: auto;
+  margin-left: 30px;
+  /* Optical balance */
+}
